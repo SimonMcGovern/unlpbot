@@ -27,6 +27,7 @@ npp.session
 __pycache__/
 *.py[cod]
 
+
 # C extensions
 *.so
 

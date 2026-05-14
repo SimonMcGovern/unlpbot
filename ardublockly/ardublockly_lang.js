@@ -44,7 +44,6 @@ Ardublockly.initLanguage = function() {
 
   Ardublockly.populateLanguageMenu(Ardublockly.LANG);
 
-      
   Ardublockly.duplicateDefaultLang();
   Ardublockly.injectLanguageJsSources(Ardublockly.LANG);
   Ardublockly.updateLanguageText();

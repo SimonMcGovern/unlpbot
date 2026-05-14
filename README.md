@@ -28,16 +28,14 @@ Basado en el proyecto original de Ardublockly, este fork extiende y modifica la 
 Este proyecto utiliza submódulos de Git, por lo que es importante clonarlo correctamente:
 
 ```bash
-git clone https://github.com/SimonMcGovern/unlpbot.git
-cd ardublockly
-git submodule update --init --recursive
+git clone --recurse-submodules https://github.com/SimonMcGovern/unlpbot.git
 ```
 
 ---
 
 ## Requisitos
 
-- Python 3.x
+- Versión recomendada: Python 3.7.17 
 - Arduino IDE 1.8+ o Arduino CLI
 - Navegador moderno (Chrome recomendado)
 
