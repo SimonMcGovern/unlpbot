@@ -1,130 +1,163 @@
-# Ardublockly
-Ardublockly is a visual programming editor for Arduino. It is based on Google's [Blockly][1], which has been forked to generate [Arduino][15] code.
+# [UNLPBot]
 
-The `ArdublocklyServer` Python package initialises a local server to be able to compile and load the Arduino code using the [Arduino IDE][2].
+[DESCRIPCIÓN_CORTA_DEL_PROYECTO]
 
-This is all packaged in a self contained executable desktop application for Windows, Mac OS X, and Linux.
+Basado en el proyecto original de Ardublockly, este fork extiende y modifica la experiencia de programación visual para Arduino mediante bloques personalizados, mejoras de interfaz y nuevas funcionalidades orientadas a robótica y educación.
 
-![Ardublockly desktop program screenshot][desktop_screeshot]
+![Screenshot principal](ardublockly/img/unlpbot_icon.svg)
 
+---
 
-## Features
-* Generates Arduino code with visual drag-and-drop blocks
-* Uploads the code to an Arduino Board
-* Useful "code block warnings"
-* Compatible with a wide range of official Arduino Boards
-* Works on Windows / Linux / Mac OS X
+# Características
 
-Ardublockly is still under development and a few features are not yet implemented. A to-do list can be found in the [TODO.md][3] file.
+- Programación visual mediante bloques drag-and-drop
+- Generación automática de código Arduino
+- Bloques personalizados para robótica
+- Compatibilidad con múltiples placas Arduino
+- Guardado y carga de proyectos visuales
+- Interfaz modificada y personalizable
+- Soporte para Windows / Linux / macOS
+- Basado en Blockly y Ardublockly
 
-Currently tested under Windows with Python 2.7 and 3.4 and in Linux and MacOS X with Python 2.7.
+---
 
+# Instalación
 
-## Cloning the repository
-Please note that there are submodules in the repository that need initialisation. So, to correctly clone the Ardublockly repository:
+## Clonar el repositorio
 
-```
-git clone https://github.com/carlosperate/ardublockly.git
+Este proyecto utiliza submódulos de Git, por lo que es importante clonarlo correctamente:
+
+```bash
+git clone https://github.com/SimonMcGovern/unlpbot.git
 cd ardublockly
 git submodule update --init --recursive
 ```
 
+---
 
-## Installing
-The desktop application is available for Windows/Mac/Linux and runs as a stand-alone executable that can be downloaded from the [Ardublockly repository releases page][4].
+## Requisitos
 
-You will also need the [Arduino IDE version 1.6.x or higher][2].
+- Python 3.x
+- Arduino IDE 1.8+ o Arduino CLI
+- Navegador moderno (Chrome recomendado)
 
-#### Development builds
-You can also test __UNSTABLE__ development builds automatically generated every time an update is added to the GitHub repository:
+---
 
-| Linux build         | Windows build       | Mac OS X build       |
-|:-------------------:|:-------------------:|:--------------------:|
-| [![Linux Build Status](https://circleci.com/gh/carlosperate/ardublockly/tree/master.svg?style=svg)](https://circleci.com/gh/carlosperate/ardublockly/tree/master) | [![Windows Build status](https://ci.appveyor.com/api/projects/status/t877g920hdiifc2i?svg=true)](https://ci.appveyor.com/project/carlosperate/ardublockly) | [![Mac Build Status](https://travis-ci.org/carlosperate/ardublockly.svg?branch=master)](https://travis-ci.org/carlosperate/ardublockly) |
-| [Download Link][12] | [Download Link][13] | [Download Link][14]  |
+## Ejecutar el proyecto
 
-#### "Core version" (Python server only)
-If you prefer, the core software can be used by running only the Python server, which loads the web interface on your local browser (Chrome recommended).
-
-Full installation instructions for this version can be found in [this Github repository Wiki][5].
-
-The quick version: Clone this repository, initialise all submodules, and execute:
-
-```
+```bash
 python start.py
 ```
 
-This will work on Windows, Linux (including ARM) and Mac OS X, with Python >2.7 or >3.4
+Luego abrir:
 
-
-## Running
-1. [Install Ardublockly][5].
-2. Install the [Arduino IDE][2] version 1.6.x or higher (latest version is always recommended).
-3. Run Ardublockly as defined in your installation method.
-3. Configure Ardublockly to locate the Arduino IDE [following these instructions][6].
-
-
-## Online Demos
-A demo of the latest release of Ardublockly main interface can be found in the following two links (to load the code into an Arduino it requires the full Ardublockly application to be downloaded and run on your computer):
-
-#### [Ardublockly][10]
-![WebApp screenshot responsive design][web_screenshot_responsive]
-
-#### [Ardublockly classic][11]
-![WebApp screenshot][web_screenshot_classic]
-
-
-## Documentation
-The documentation, including installation instructions, configuration instructions, and developer information can be found in the [Ardublockly GitHub repository Wiki][7].
-
-To download the documentation you can git clone the wiki data:
-
-```
-git clone https://github.com/carlosperate/ardublockly.wiki.git
+```txt
+http://localhost:8000
 ```
 
+---
 
-## Credit
-This project has been inspired by [BlocklyDuino][16].
+# Funcionalidades añadidas en este fork
 
-Blockly original source is Copyright of Google Inc. [https://developers.google.com/blockly/][1]. A list of changes to the Blockly fork can be found in the [Blockly subdirectory README][17] file.
+## Interfaz
+
+- Cambio del idioma por defecto
+- Toolbox reorganizada
+- Separadores visuales entre categorías
+- Persistencia automática de bloques
+- Personalización de iconos y branding
+
+## Bloques personalizados
+
+- Movimiento de robot
+- Giro izquierda/derecha
+- Control PWM
+- Sensores ultrasónicos
+- Nuevos bloques de entrada/salida
+
+## Sistema de proyectos
+
+- Exportación e importación de bloques XML
+- Guardado automático local
+- Recuperación de sesión tras refrescar la página
+
+---
+
+# Estructura del proyecto
+
+```txt
+├── app/
+├── blockly/
+├── closures-library/
+├── docs/
+├── msg/
+├── server/
+├── start.py
+└── README.md
+```
+
+---
+
+# Desarrollo
+
+## Ejecutar en modo desarrollo
+
+```bash
+python start.py
+```
+
+## Actualizar submódulos
+
+```bash
+git submodule update --recursive --remote
+```
+
+---
+
+# Créditos
+
+Este proyecto está basado en:
+
+- Blockly — https://developers.google.com/blockly/
+- Ardublockly — https://github.com/carlosperate/ardublockly
+- BlocklyDuino — https://github.com/BlocklyDuino/BlocklyDuino
+
+---
+
+# Licencia
+
+Este proyecto deriva de Ardublockly, distribuido bajo la licencia Apache License 2.0.
+
+Copyright original:
+
+```txt
+Copyright (c) 2016 carlosperate
+https://github.com/carlosperate/
+```
 
 
-## License
-Copyright (c) 2016 carlosperate https://github.com/carlosperate/
+Licensed under the Apache License, Version 2.0.
 
-Unless stated otherwise, the source code of this projects is
-licensed under the Apache License, Version 2.0 (the "License");
-you may not use any of the licensed files within this project
-except in compliance with the License.
+You may obtain a copy of the License at:
 
-The full document can be found in the [LICENSE][9] file.
+```txt
+http://www.apache.org/licenses/LICENSE-2.0
+```
 
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
+Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND.
 
+---
 
-[1]: https://developers.google.com/blockly/
-[2]: http://www.arduino.cc/en/main/software/
-[3]: TODO.md
-[4]: https://github.com/carlosperate/ardublockly/releases/
-[5]: https://github.com/carlosperate/ardublockly/wiki/Installing-Ardublockly
-[6]: https://github.com/carlosperate/ardublockly/wiki/Configure-Ardublockly
-[7]: https://github.com/carlosperate/ardublockly/wiki
-[8]: https://github.com/carlosperate/ardublockly/compare/blockly-original...master
-[9]: https://github.com/carlosperate/ardublockly/blob/master/LICENSE
-[10]: http://ardublockly.embeddedlog.com/demo/index.html
-[11]: http://ardublockly.embeddedlog.com/demo/classic/index.html
-[12]: http://ardublockly-builds.s3-website-us-west-2.amazonaws.com/index.html?prefix=linux/
-[13]: http://ardublockly-builds.s3-website-us-west-2.amazonaws.com/index.html?prefix=windows/
-[14]: http://ardublockly-builds.s3-website-us-west-2.amazonaws.com/index.html?prefix=mac/
-[15]: http://www.arduino.cc
-[16]: https://github.com/BlocklyDuino/BlocklyDuino
-[17]: blockly/README.md
+# Reconocimiento del proyecto original
 
-[desktop_screeshot]: http://carlosperate.github.io/ardublockly/images/screenshot_desktop_1.png
-[web_screenshot_responsive]: http://carlosperate.github.io/ardublockly/images/screenshot_material_all_small.jpg
-[web_screenshot_classic]: http://carlosperate.github.io/ardublockly/images/screenshot_1.png
+Este repositorio es un fork/modificación de Ardublockly.  
+Se conservaron las referencias originales y la licencia Apache 2.0 según sus términos.
+
+---
+
+# Autor
+
+**[Simón Pedro Mc Govern]**
+
+- GitHub: https://github.com/SimonMcGovern
+- Proyecto basado en Ardublockly

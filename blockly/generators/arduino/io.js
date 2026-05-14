@@ -167,3 +167,388 @@ Blockly.Arduino['io_pulsetimeout'] = function(block) {
 
   return [code, Blockly.Arduino.ORDER_ATOMIC];
 }; 
+
+Blockly.Arduino['io_delay'] = function(block) {
+  var time = Blockly.Arduino.valueToCode(block, 'TIME', Blockly.Arduino.ORDER_ATOMIC) || 0;
+
+  var code = 'delay(' + time + ');\n';
+
+  return code;
+};
+
+function buildCodeMotor(config) {
+  let code = '';
+
+  config.digitalPins.forEach(function(p) {
+    code += `digitalWrite(${p.pin}, ${p.state});\n`;
+  });
+
+  config.pwmPins.forEach(function(p) {
+    code += `analogWrite(${p.pin}, ${config.speed});\n`;
+  });
+
+  if (config.pwmPins_0) {
+    config.pwmPins_0.forEach(function(p) {
+       code += `analogWrite(${p.pin}, 0);\n`;
+    })
+  }
+
+  return code;
+}
+
+Blockly.Arduino['io_avanzar'] = function(block) {
+  var speed = Blockly.Arduino.valueToCode(
+    block,
+    'SPEED',
+    Blockly.Arduino.ORDER_ATOMIC
+  ) || 0;
+
+  const digitalPins = [
+    { pin: 2, state: 'HIGH' },
+    { pin: 4, state: 'LOW' },
+    { pin: 5, state: 'LOW' },
+    { pin: 7, state: 'HIGH' }
+  ];
+
+  const pwmPins = [
+    { pin: 3 },
+    { pin: 6 }
+  ];
+
+  // Registrar pines en setup
+  digitalPins.forEach(function(p) {
+    Blockly.Arduino.reservePin(
+      block,
+      p.pin,
+      Blockly.Arduino.PinTypes.OUTPUT,
+      'Digital Write'
+    );
+
+    Blockly.Arduino.addSetup(
+      'io_' + p.pin,
+      'pinMode(' + p.pin + ', OUTPUT);',
+      false
+    );
+  });
+
+  pwmPins.forEach(function(p) {
+    Blockly.Arduino.reservePin(
+      block,
+      p.pin,
+      Blockly.Arduino.PinTypes.OUTPUT,
+      'PWM Write'
+    );
+
+    Blockly.Arduino.addSetup(
+      'io_' + p.pin,
+      'pinMode(' + p.pin + ', OUTPUT);',
+      false
+    );
+  });
+
+  const config = {
+    digitalPins: digitalPins,
+    pwmPins: pwmPins,
+    speed: speed
+  };
+
+  return buildCodeMotor(config);
+};
+
+Blockly.Arduino['io_retroceder'] = function(block) {
+  var speed = Blockly.Arduino.valueToCode(
+    block,
+    'SPEED',
+    Blockly.Arduino.ORDER_ATOMIC
+  ) || 0;
+
+  const digitalPins = [
+    { pin: 2, state: 'LOW' },
+    { pin: 4, state: 'HIGH' },
+    { pin: 5, state: 'HIGH' },
+    { pin: 7, state: 'LOW' }
+  ];
+
+  const pwmPins = [
+    { pin: 3 },
+    { pin: 6 }
+  ];
+
+  // Registrar pines en setup
+  digitalPins.forEach(function(p) {
+    Blockly.Arduino.reservePin(
+      block,
+      p.pin,
+      Blockly.Arduino.PinTypes.OUTPUT,
+      'Digital Write'
+    );
+
+    Blockly.Arduino.addSetup(
+      'io_' + p.pin,
+      'pinMode(' + p.pin + ', OUTPUT);',
+      false
+    );
+  });
+
+  pwmPins.forEach(function(p) {
+    Blockly.Arduino.reservePin(
+      block,
+      p.pin,
+      Blockly.Arduino.PinTypes.OUTPUT,
+      'PWM Write'
+    );
+
+    Blockly.Arduino.addSetup(
+      'io_' + p.pin,
+      'pinMode(' + p.pin + ', OUTPUT);',
+      false
+    );
+  });
+
+  const config = {
+    digitalPins: digitalPins,
+    pwmPins: pwmPins,
+    speed: speed
+  };
+
+  return buildCodeMotor(config);
+};
+
+Blockly.Arduino['io_derecha'] = function(block) {
+  var speed = Blockly.Arduino.valueToCode(
+    block,
+    'SPEED',
+    Blockly.Arduino.ORDER_ATOMIC
+  ) || 0;
+
+
+  var direccion = block.getFieldValue('direccion')
+
+  let digitalPins;
+
+  if (direccion == "adelante"){
+    digitalPins = [
+    { pin: 2, state: 'LOW' },
+    { pin: 4, state: 'LOW' },
+    { pin: 5, state: 'LOW' },
+    { pin: 7, state: 'HIGH' }
+  ];
+  } else if (direccion == "atras"){
+    digitalPins = [
+    { pin: 2, state: 'LOW' },
+    { pin: 4, state: 'LOW' },
+    { pin: 5, state: 'HIGH' },
+    { pin: 7, state: 'LOW' }
+  ];
+  }
+
+  const pwmPins = [
+    { pin: 3 },
+  ];
+
+  const pwmPins_0 = [
+        { pin: 0 },
+  ]
+
+  // Registrar pines en setup
+  digitalPins.forEach(function(p) {
+    Blockly.Arduino.reservePin(
+      block,
+      p.pin,
+      Blockly.Arduino.PinTypes.OUTPUT,
+      'Digital Write'
+    );
+
+    Blockly.Arduino.addSetup(
+      'io_' + p.pin,
+      'pinMode(' + p.pin + ', OUTPUT);',
+      false
+    );
+  });
+
+  pwmPins.forEach(function(p) {
+    Blockly.Arduino.reservePin(
+      block,
+      p.pin,
+      Blockly.Arduino.PinTypes.OUTPUT,
+      'PWM Write'
+    );
+
+    Blockly.Arduino.addSetup(
+      'io_' + p.pin,
+      'pinMode(' + p.pin + ', OUTPUT);',
+      false
+    );
+  });
+
+  const config = {
+    digitalPins: digitalPins,
+    pwmPins: pwmPins,
+    pwmPins_0: pwmPins_0,
+    speed: speed
+  };
+
+  return buildCodeMotor(config);
+};
+
+Blockly.Arduino['io_izquierda'] = function(block) {
+  var speed = Blockly.Arduino.valueToCode(
+    block,
+    'SPEED',
+    Blockly.Arduino.ORDER_ATOMIC
+  ) || 0;
+
+  var direccion = block.getFieldValue('direccion')
+
+  let digitalPins;
+
+  if (direccion == "adelante"){
+    digitalPins = [
+    { pin: 2, state: 'HIGH' },
+    { pin: 4, state: 'LOW' },
+    { pin: 5, state: 'LOW' },
+    { pin: 7, state: 'LOW' }
+  ];
+  }
+  else if (direccion == "atras"){
+    digitalPins = [
+    { pin: 2, state: 'LOW' },
+    { pin: 4, state: 'HIGH' },
+    { pin: 5, state: 'LOW' },
+    { pin: 7, state: 'LOW' }
+  ];
+  }
+  
+
+  const pwmPins = [
+    { pin: 6 },
+  ];
+
+  const pwmPins_0 = [
+    { pin: 0},
+  ]
+
+  // Registrar pines en setup
+  digitalPins.forEach(function(p) {
+    Blockly.Arduino.reservePin(
+      block,
+      p.pin,
+      Blockly.Arduino.PinTypes.OUTPUT,
+      'Digital Write'
+    );
+
+    Blockly.Arduino.addSetup(
+      'io_' + p.pin,
+      'pinMode(' + p.pin + ', OUTPUT);',
+      false
+    );
+  });
+
+  pwmPins.forEach(function(p) {
+    Blockly.Arduino.reservePin(
+      block,
+      p.pin,
+      Blockly.Arduino.PinTypes.OUTPUT,
+      'PWM Write'
+    );
+
+    Blockly.Arduino.addSetup(
+      'io_' + p.pin,
+      'pinMode(' + p.pin + ', OUTPUT);',
+      false
+    );
+  });
+
+  const config = {
+    digitalPins: digitalPins,
+    pwmPins: pwmPins,
+    pwmPins_0: pwmPins_0,
+    speed: speed
+  };
+
+  return buildCodeMotor(config);
+};
+
+Blockly.Arduino['io_frenar'] = function(block) {
+
+  const digitalPins = [
+    { pin: 2, state: 'LOW' },
+    { pin: 4, state: 'LOW' },
+    { pin: 5, state: 'LOW' },
+    { pin: 7, state: 'LOW' }
+  ];
+
+  const pwmPins = [
+    { pin: 3 },
+    { pin: 6 }
+  ];
+
+  // Registrar pines en setup
+  digitalPins.forEach(function(p) {
+    Blockly.Arduino.reservePin(
+      block,
+      p.pin,
+      Blockly.Arduino.PinTypes.OUTPUT,
+      'Digital Write'
+    );
+
+    Blockly.Arduino.addSetup(
+      'io_' + p.pin,
+      'pinMode(' + p.pin + ', OUTPUT);',
+      false
+    );
+  });
+
+  pwmPins.forEach(function(p) {
+    Blockly.Arduino.reservePin(
+      block,
+      p.pin,
+      Blockly.Arduino.PinTypes.OUTPUT,
+      'PWM Write'
+    );
+
+    Blockly.Arduino.addSetup(
+      'io_' + p.pin,
+      'pinMode(' + p.pin + ', OUTPUT);',
+      false
+    );
+  });
+
+  const config = {
+    digitalPins: digitalPins,
+    pwmPins: pwmPins,
+    speed: 0,
+  };
+
+  return buildCodeMotor(config);
+};
+
+Blockly.Arduino['io_leer_distancia'] = function(block) {
+
+  var pin = block.getFieldValue('PIN');
+
+  var functionName = 'leerDistancia_' + pin;
+
+
+  Blockly.Arduino.addFunction(functionName, `
+float ${functionName}() {
+  long duracion;
+
+  pinMode(${pin}, OUTPUT);
+  digitalWrite(${pin}, LOW);
+  delayMicroseconds(2);
+  digitalWrite(${pin}, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(${pin}, LOW);
+
+  pinMode(${pin}, INPUT);
+  duracion = pulseIn(${pin}, HIGH, 30000);
+
+  float distancia = duracion * 0.034 / 2;
+
+  return distancia;
+}
+`);
+
+  return [functionName + '()', Blockly.Arduino.ORDER_ATOMIC];
+};

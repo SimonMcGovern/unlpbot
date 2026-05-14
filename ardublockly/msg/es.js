@@ -1,7 +1,7 @@
 var Ardublockly = Ardublockly || {};
 Ardublockly.LOCALISED_TEXT = {
   translationLanguage: 'Español',
-  title: "Ardublockly",
+  title: "UNLPBot",
   blocks: "Bloques",
   /* Menu */
   open: "Abrir",
@@ -88,7 +88,7 @@ Ardublockly.LOCALISED_TEXT = {
   catText: "Texto",
   catVariables: "Variables",
   catFunctions: "Funciones",
-  catInputOutput: "Input/Output",
+  catInputOutput: "Robot",
   catTime: "Tiempo",
   catAudio: "Audio",
   catMotors: "Motores",

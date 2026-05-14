@@ -50,6 +50,7 @@ class ServerCompilerSettings(object):
     #       send the selected flag to be saved as a single value
     __arduino_types = {'Uno': 'arduino:avr:uno',
                        'Nano 328': 'arduino:avr:nano:cpu=atmega328',
+                       'Nano 328 (Old Bootloader) ': 'arduino:avr:nano:cpu=atmega328old',
                        'Nano 168': 'arduino:avr:nano:cpu=atmega168',
                        'Leonardo': 'arduino:avr:leonardo',
                        'Yun': 'arduino:avr:leonardo',
@@ -286,7 +287,7 @@ class ServerCompilerSettings(object):
     arduino_board = property(get_arduino_board, set_arduino_board)
 
     def set_arduino_board_default(self):
-        self.__arduino_board_key = sorted(self.__arduino_types.keys())[0]
+        self.__arduino_board_key = 'Nano 328 (Old Bootloader) '
         self.__arduino_board_value = \
             self.__arduino_types[self.__arduino_board_key]
 

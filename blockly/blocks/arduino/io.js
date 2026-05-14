@@ -18,7 +18,7 @@ goog.require('Blockly.Blocks');
 goog.require('Blockly.Types');
 
 /** Common HSV hue for all blocks in this category. */
-Blockly.Blocks.io.HUE = 250;
+Blockly.Blocks.io.HUE = 10;
 
 Blockly.Blocks['io_digitalwrite'] = {
   /**
@@ -258,5 +258,130 @@ Blockly.Blocks['io_pulsetimeout'] = {
   /** @return {!string} The type of input value for the block, an integer. */
   getBlockType: function() {
     return Blockly.Types.NUMBER;
+  }
+};
+
+Blockly.Blocks['io_delay'] = {
+  init: function() {
+    this.setHelpUrl('https://www.arduino.cc/reference/en/language/functions/time/delay/');
+    this.setColour(265);
+    this.appendValueInput('TIME')
+        .appendField('Esperar')
+        .setCheck(Blockly.Types.NUMBER.output);
+    this.appendDummyInput()
+        .appendField('milisegundos');
+    this.setPreviousStatement(true, null);
+    this.setNextStatement(true, null);
+    this.setTooltip('Pausa el programa por el tiempo indicado en milisegundos, utilizando un bloque de número (categoría matemática)');
+  }
+};
+
+Blockly.Blocks['io_avanzar'] = {
+  init: function() {
+    this.setColour(265);
+
+    this.appendValueInput('SPEED')
+        .setCheck(Blockly.Types.NUMBER.check)
+        .appendField('Avanzar con velocidad');
+
+    this.setPreviousStatement(true);
+    this.setNextStatement(true);
+
+    this.setTooltip('Mueve el motor hacia adelante a la velocidad (0 a 255) que indiquemos con un bloque de número (categoría matemática)');
+    this.setHelpUrl('');
+  }
+};
+
+Blockly.Blocks['io_retroceder'] = {
+  init: function() {
+    this.setColour(265);
+
+    this.appendValueInput('SPEED')
+        .setCheck(Blockly.Types.NUMBER.check)
+        .appendField('Retroceder con velocidad');
+
+    this.setPreviousStatement(true);
+    this.setNextStatement(true);
+
+    this.setTooltip('Mueve el motor hacia atrás a la velocidad (0 a 255) que indiquemos con un bloque de número (categoría matemática)');
+    this.setHelpUrl('');
+  }
+};
+
+Blockly.Blocks['io_derecha'] = {
+  init: function() {
+    this.setColour(265);
+
+    this.appendValueInput('SPEED')
+        .setCheck(Blockly.Types.NUMBER.check)
+        .appendField('Girar a la derecha para')
+        .appendField(new Blockly.FieldDropdown([
+          ["atras", "atras"],
+          ["adelante", "adelante"],
+          ]), "direccion")
+          .appendField('con potencia: ');
+        
+
+    this.setPreviousStatement(true);
+    this.setNextStatement(true);
+
+    this.setTooltip('Gira el robot hacia la derecha en la dirección indicada con la potencia (0 a 255) que indiquemos con un bloque de número (categoría matemática)');
+    this.setHelpUrl('');
+  }
+};
+
+Blockly.Blocks['io_izquierda'] = {
+  init: function() {
+    this.setColour(265);
+
+    this.appendValueInput('SPEED')
+        .setCheck(Blockly.Types.NUMBER.check)
+        .appendField('Girar a la izquierda para')
+        .appendField(new Blockly.FieldDropdown([
+          ["atras", "atras"],
+          ["adelante", "adelante"],
+          ]), "direccion")
+        .appendField('con potencia: ');
+
+    this.setPreviousStatement(true);
+    this.setNextStatement(true);
+
+    this.setTooltip('Gira el robot hacia la izquierda en la dirección indicada con la potencia (0 a 255) que indiquemos con un bloque de número (categoría matemática)');
+    this.setHelpUrl('');
+  }
+};
+
+Blockly.Blocks['io_frenar'] = {
+  init: function() {
+    this.setColour(265);
+
+    this.appendDummyInput()
+        .appendField('Frenar');
+
+    this.setPreviousStatement(true);
+    this.setNextStatement(true);
+
+    this.setTooltip('Detiene los motores');
+    this.setHelpUrl('');
+  }
+};
+
+Blockly.Blocks['io_leer_distancia'] = {
+  init: function() {
+    this.setColour(265);
+
+    this.appendDummyInput()
+        .appendField('Medir distancia')
+        .appendField(new Blockly.FieldDropdown([
+          ["9", "9"],
+          ["10", "10"],
+          ["11", "11"],
+          ["12", "12"]
+        ]), "PIN");
+
+    this.setOutput(true, Blockly.Types.NUMBER.output);
+
+    this.setTooltip('Devuelve la distancia entre un obstaculo y el sensor de ultrasonido expresado en centímetros');
+    this.setHelpUrl('');
   }
 };

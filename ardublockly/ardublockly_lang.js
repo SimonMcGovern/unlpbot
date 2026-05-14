@@ -37,19 +37,17 @@ Ardublockly.DEFAULT_LANG_TEXT = {};
 /** Initialize the page language. */
 Ardublockly.initLanguage = function() {
   // Save the current default language ID to check if it has been changed
-  var defaultLang = Ardublockly.LANG;
+  var defaultLang = 'es';
 
   // Check server settings and url language, url gets priority
-  Ardublockly.LANG = Ardublockly.getUrlLanguage() ||
-      Ardublockly.getLanguageSetting() || Ardublockly.LANG;
+  Ardublockly.LANG = 'es';
 
   Ardublockly.populateLanguageMenu(Ardublockly.LANG);
 
-  if (defaultLang !== Ardublockly.LANG) {
-      Ardublockly.duplicateDefaultLang();
-      Ardublockly.injectLanguageJsSources(Ardublockly.LANG);
-      Ardublockly.updateLanguageText();
-  }
+      
+  Ardublockly.duplicateDefaultLang();
+  Ardublockly.injectLanguageJsSources(Ardublockly.LANG);
+  Ardublockly.updateLanguageText();
 };
 
 /**

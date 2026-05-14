@@ -1,0 +1,13 @@
+<svg width="260" height="80" viewBox="0 0 260 80" xmlns="http://www.w3.org/2000/svg">
+  <g fill="white">
+    <!-- Robot -->
+    <rect x="10" y="20" width="40" height="40" rx="10"></rect>
+    <circle cx="22" cy="38" r="4" fill="#1e8e8e"></circle>
+    <circle cx="38" cy="38" r="4" fill="#1e8e8e"></circle>
+    
+    <!-- Texto -->
+    <text x="60" y="45" font-size="22" font-family="Arial, sans-serif" fill="white">
+      UNLPBot
+    </text>
+  </g>
+</svg>

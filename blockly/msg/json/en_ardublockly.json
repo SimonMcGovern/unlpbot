@@ -25,7 +25,7 @@
 	"ARD_HIGHLOW_TIP": "Set a pin state logic High or Low.",
 	"ARD_DIGITALREAD": "read digital pin#",
 	"ARD_DIGITALREAD_TIP": "Read digital value on a pin: HIGH or LOW",
-	"ARD_DIGITALWRITE": "set digitial pin#",
+	"ARD_DIGITALWRITE": "Poner pin digital",
 	"ARD_WRITE_TO": "to",
 	"ARD_DIGITALWRITE_TIP": "Write digital value HIGH or LOW to a specific Port",
 	"ARD_BUILTIN_LED": "set built-in LED",

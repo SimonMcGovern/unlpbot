@@ -19,6 +19,56 @@ Ardublockly.init = function() {
                             Ardublockly.TOOLBOX_XML, '../blockly/');
   Ardublockly.importExtraBlocks();
 
+  
+  var workspace = Blockly.getMainWorkspace();
+
+  var savedBlocks = localStorage.getItem('unlpbot_workspace');
+
+  if (savedBlocks) {
+
+    try {
+
+      var xml = Blockly.Xml.textToDom(savedBlocks);
+
+      Blockly.Xml.domToWorkspace(xml, workspace);
+
+      console.log('Workspace restaurado');
+
+    } catch (e) {
+
+      console.error('Error restaurando workspace:', e);
+
+    }
+  }
+
+    let saveTimeout;
+
+  workspace.addChangeListener(function() {
+
+    clearTimeout(saveTimeout);
+
+    saveTimeout = setTimeout(function() {
+
+      try {
+
+        var xml = Blockly.Xml.workspaceToDom(workspace);
+
+        var xmlText = Blockly.Xml.domToText(xml);
+
+        localStorage.setItem('unlpbot_workspace', xmlText);
+
+        console.log('Workspace guardado');
+
+      } catch (e) {
+
+        console.error('Error guardando workspace:', e);
+
+      }
+
+    }, 500);
+
+  });
+  
   Ardublockly.designJsInit();
   Ardublockly.initialiseIdeButtons();
 

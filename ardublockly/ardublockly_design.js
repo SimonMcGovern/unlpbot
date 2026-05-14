@@ -39,7 +39,10 @@ Ardublockly.materializeJsInit = function() {
       out_duration: 250
    });
   // Pop-up tool tips
-  $('.tooltipped').tooltip({'delay': 50});
+  $('.tooltipped').tooltip({
+  delay: 50,
+  tooltipClass: 'custom-tooltip'
+});
   // Select menus
   $('select').material_select();
 };
@@ -408,8 +411,8 @@ Ardublockly.sketchNameSizeEffect = function() {
   var correctInput = function() {
     // If nothing in the input, add default name
     if ($(this).val() == '') {
-      $(this).val('Sketch_Name');
-      $(this).attr('size', 10);
+      $(this).val('Proyecto Nuevo');
+      $(this).attr('size', 20);
     }
     // Replace all spaces with underscores
     $(this).val($(this).val().replace(/ /g, '_'));
